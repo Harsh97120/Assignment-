@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+.pytest_cache/
+part-b/results_baseline.json
+part-b/results_optimized.json
+part-b/.cache/

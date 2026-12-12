@@ -1,0 +1,3 @@
+- id: kb-011
+  topic: brewing
+  text: For French Press, use 15 g medium-coarse ground coffee with 250 ml water at 92–95°C, steep for 4 minutes, then plunge slowly and serve immediately.

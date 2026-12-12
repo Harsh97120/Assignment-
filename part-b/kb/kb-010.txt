@@ -1,0 +1,3 @@
+- id: kb-010
+  topic: brewing
+  text: How to serve Daily Brew Cold Brew: shake the chilled bottle gently, pour over ice, and enjoy black or with 50 ml oat/dairy milk. Do not boil cold brew bottles.

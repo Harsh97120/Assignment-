@@ -1,0 +1,3 @@
+- id: kb-008
+  topic: products
+  text: Daily Brew Whole Bean and Ground Coffee (250 g pouch) is ₹399. Available in Coarse (Cold Brew / French Press), Medium (Pour Over / Drip), and Fine (Espresso / Moka Pot) grinds.

@@ -1,0 +1,3 @@
+- id: kb-020
+  topic: support
+  text: Daily Brew customer support is available Monday to Saturday, 9:00 AM to 7:00 PM IST via email at support@dailybrew.example or WhatsApp.

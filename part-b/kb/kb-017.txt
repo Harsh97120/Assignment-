@@ -1,0 +1,3 @@
+- id: kb-017
+  topic: orders
+  text: Orders can be cancelled or modified within 2 hours of placing them, before dispatch. After dispatch, please contact the support team with your order ID.

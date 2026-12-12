@@ -1,0 +1,81 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9876510005,2026-12-10T09:00:00,whatsapp,"Order still not delivered, can you check?",open
+T504,9876510007,2026-12-12T18:00:00,instagram,Please share my AWB number.,open
+T505,9876510004,2026-12-11T09:00:00,whatsapp,"Tracking link is not updating, please help.",open
+T506,9876510005,2026-12-03T06:00:00,instagram,"Order still not delivered, can you check?",open
+T507,9876510005,2026-12-06T06:00:00,email,Please share my AWB number.,open
+T508,9876510002,2026-12-02T13:00:00,email,"Tracking link is not updating, please help.",open
+T509,9876510002,2026-12-04T06:00:00,email,I got an SMS saying shipped but no delivery yet.,open
+T510,9876510001,2026-12-07T21:00:00,whatsapp,"Tracking link is not updating, please help.",open
+T511,9876500011,2026-12-10T22:00:00,whatsapp,"Tracking link is not updating, please help.",open
+T512,9876510006,2026-12-02T05:00:00,whatsapp,Where is my order? It has been days!,open
+T513,9876510001,2026-12-02T05:00:00,email,Want to know when my coffee will arrive.,open
+T514,9876510005,2026-12-03T13:00:00,email,Please share my AWB number.,open
+T515,9876510005,2026-12-04T04:00:00,email,"Order still not delivered, can you check?",open
+T516,9876510002,2026-12-10T05:00:00,instagram,Where is my order? It has been days!,open
+T517,9876510295,2026-12-08T20:00:00,instagram,"Order still not delivered, can you check?",open
+T518,9876510210,2026-12-03T07:00:00,whatsapp,Where is my order? It has been days!,resolved
+T519,9876510290,2026-12-07T15:00:00,instagram,I got an SMS saying shipped but no delivery yet.,open
+T520,9876510353,2026-12-04T10:00:00,email,Please share my AWB number.,open
+T521,9876510040,2026-12-03T16:00:00,whatsapp,I got an SMS saying shipped but no delivery yet.,open
+T522,9876510322,2026-12-02T16:00:00,instagram,Want to know when my coffee will arrive.,resolved
+T523,9876510276,2026-12-07T23:00:00,whatsapp,"Order still not delivered, can you check?",resolved
+T524,9876510273,2026-12-05T04:00:00,instagram,I got an SMS saying shipped but no delivery yet.,resolved
+T525,9876510293,2026-12-06T07:00:00,email,"Order still not delivered, can you check?",resolved
+T526,9876510085,2026-12-02T19:00:00,email,Want to know when my coffee will arrive.,open
+T527,9876510401,2026-12-11T22:00:00,email,Please share my AWB number.,open
+T528,9876510086,2026-12-02T09:00:00,instagram,Please share my AWB number.,open
+T529,9876510013,2026-12-11T14:00:00,instagram,Where is my order? It has been days!,open
+T530,9876510435,2026-12-08T14:00:00,instagram,"Order still not delivered, can you check?",resolved
+T531,9876510140,2026-12-11T19:00:00,whatsapp,Please share my AWB number.,resolved
+T532,9876510089,2026-12-09T21:00:00,email,"Order still not delivered, can you check?",resolved
+T533,9876510413,2026-12-09T03:00:00,whatsapp,Please share my AWB number.,open
+T534,9876510441,2026-12-11T14:00:00,instagram,"Tracking link is not updating, please help.",open
+T535,9876510428,2026-12-06T06:00:00,whatsapp,Want to know when my coffee will arrive.,open
+T536,9876510225,2026-12-10T12:00:00,instagram,Want to know when my coffee will arrive.,resolved
+T537,9876510431,2026-12-02T10:00:00,whatsapp,Where is my order? It has been days!,open
+T538,9876510085,2026-12-05T09:00:00,email,Want to know when my coffee will arrive.,open
+T539,9876510385,2026-12-09T06:00:00,instagram,Want to know when my coffee will arrive.,resolved
+T540,9876510199,2026-12-10T02:00:00,email,Where is my order? It has been days!,open
+T541,9876510147,2026-12-05T06:00:00,instagram,"Order still not delivered, can you check?",resolved
+T542,9876510271,2026-12-12T15:00:00,instagram,Want to know when my coffee will arrive.,open
+T543,9876510181,2026-12-05T23:00:00,instagram,"Order still not delivered, can you check?",resolved
+T544,9876510171,2026-12-11T10:00:00,instagram,Please share my AWB number.,open
+T545,9876510200,2026-12-01T19:00:00,whatsapp,Want to know when my coffee will arrive.,open
+T546,9876510344,2026-12-09T02:00:00,email,Want to know when my coffee will arrive.,open
+T547,9876510353,2026-12-07T01:00:00,whatsapp,Want to know when my coffee will arrive.,resolved
+T548,9876510004,2026-12-12T05:00:00,whatsapp,Please share my AWB number.,resolved
+T549,9876510053,2026-12-07T11:00:00,instagram,"Order still not delivered, can you check?",open
+T550,9876510128,2026-12-11T23:00:00,whatsapp,Where is my order? It has been days!,open
+T551,9876510304,2026-12-08T23:00:00,instagram,Where is my order? It has been days!,open
+T552,9876510362,2026-12-10T23:00:00,whatsapp,I got an SMS saying shipped but no delivery yet.,resolved
+T553,9876510336,2026-12-02T00:00:00,whatsapp,Where is my order? It has been days!,resolved
+T554,9876510356,2026-12-08T04:00:00,instagram,Where is my order? It has been days!,open
+T555,9876510327,2026-12-08T05:00:00,instagram,Want to know when my coffee will arrive.,open
+T556,9876510394,2026-12-08T13:00:00,whatsapp,"Order still not delivered, can you check?",resolved
+T557,9876510397,2026-12-06T08:00:00,whatsapp,"Order still not delivered, can you check?",open
+T558,9876510416,2026-12-05T16:00:00,email,"Tracking link is not updating, please help.",open
+T559,9876510312,2026-12-02T03:00:00,whatsapp,"Tracking link is not updating, please help.",open
+T560,9876510276,2026-12-08T23:00:00,instagram,Where is my order? It has been days!,resolved
+T561,9876510226,2026-12-11T17:00:00,whatsapp,Where is my order? It has been days!,resolved
+T562,9876510292,2026-12-05T18:00:00,email,"Tracking link is not updating, please help.",resolved
+T563,9876510334,2026-12-11T21:00:00,email,"Order still not delivered, can you check?",open
+T564,9876510077,2026-12-06T00:00:00,whatsapp,Please share my AWB number.,resolved
+T565,9876510362,2026-12-05T03:00:00,email,I got an SMS saying shipped but no delivery yet.,resolved
+T566,9876510432,2026-12-11T01:00:00,whatsapp,Where is my order? It has been days!,resolved
+T567,9876510196,2026-12-05T15:00:00,instagram,Please share my AWB number.,resolved
+T568,9876510183,2026-12-08T06:00:00,whatsapp,Want to know when my coffee will arrive.,open
+T569,9876510331,2026-12-04T08:00:00,whatsapp,I got an SMS saying shipped but no delivery yet.,open
+T570,9876510389,2026-12-02T12:00:00,whatsapp,Please share my AWB number.,resolved
+T571,9876510020,2026-12-02T12:00:00,email,Want to know when my coffee will arrive.,resolved
+T572,9876510199,2026-12-01T20:00:00,email,I got an SMS saying shipped but no delivery yet.,resolved
+T573,9876510043,2026-12-04T19:00:00,whatsapp,"Tracking link is not updating, please help.",resolved
+T574,9876510018,2026-12-03T11:00:00,email,I got an SMS saying shipped but no delivery yet.,open
+T575,9876510032,2026-12-02T09:00:00,email,Please share my AWB number.,resolved
+T576,9876510427,2026-12-12T17:00:00,email,Where is my order? It has been days!,resolved
+T577,9876510172,2026-12-12T06:00:00,whatsapp,"Tracking link is not updating, please help.",resolved
+T578,9876510413,2026-12-04T04:00:00,instagram,Please share my AWB number.,open
+T579,9876510076,2026-12-09T16:00:00,whatsapp,Want to know when my coffee will arrive.,resolved
+T580,9876510072,2026-12-12T03:00:00,instagram,Where is my order? It has been days!,open

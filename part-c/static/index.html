@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Brew Support — Order & Ticket Tool</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --card: #ffffff;
+      --text: #1f2421;
+      --muted: #5c635e;
+      --accent: #5c3a21;
+      --accent-hover: #432917;
+      --border: #e3ded6;
+      --warn-bg: #fff4e5;
+      --warn-text: #9a4a00;
+      --danger-bg: #fdecec;
+      --danger-text: #a61b1b;
+      --ok-bg: #e7f6ec;
+      --ok-text: #176634;
+      --info-bg: #e8f1fb;
+      --info-text: #164e87;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header span { font-size: 0.85rem; opacity: 0.9; }
+    main { max-width: 1120px; margin: 20px auto; padding: 0 16px 40px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-size: 1.6rem; font-weight: 700; margin-top: 4px; }
+    .stat-card.alert .stat-val { color: var(--danger-text); }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 1.05rem; }
+    .search-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .search-row input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button.secondary { background: #ebe6de; color: var(--text); }
+    button.secondary:hover { background: #ddd6cb; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .badge-packed { background: var(--info-bg); color: var(--info-text); }
+    .badge-shipped { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-delivered { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-returned { background: var(--danger-bg); color: var(--danger-text); }
+    .badge-flag { background: var(--danger-bg); color: var(--danger-text); border: 1px solid #f5c2c2; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+    tr.highlight { background: #fdf8f0; }
+    .ticket-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fcfbf9;
+    }
+    .ticket-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .ticket-meta { font-size: 0.84rem; color: var(--muted); }
+    .ticket-msg {
+      background: #fff;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: 0.92rem;
+    }
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin: 6px 0 8px;
+    }
+    .quick-pills { margin-top: 8px; font-size: 0.82rem; color: var(--muted); }
+    .quick-pills a { color: var(--accent); margin-right: 10px; cursor: pointer; text-decoration: underline; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tabs button.active { background: var(--accent); color: #fff; }
+    .tabs button:not(.active) { background: #ebe6de; color: var(--text); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Daily Brew Support — "Where is my order?"</h1>
+      <span>SQLite-indexed lookup · Automated status replies · SLA &amp; multi-ticket flags</span>
+    </div>
+    <button class="secondary" onclick="loadAll()">Refresh Data</button>
+  </header>
+
+  <main>
+    <section class="stats" id="stats"></section>
+
+    <section class="panel">
+      <h2>Order Lookup (Phone, Order ID, or AWB)</h2>
+      <form class="search-row" onsubmit="event.preventDefault(); runSearch();">
+        <input id="searchInput" type="text" placeholder="e.g. 9876500011, DB10231, or DL883201" />
+        <button type="submit">Search</button>
+      </form>
+      <div class="quick-pills">
+        Try sample:
+        <a onclick="quickSearch('9876500011')">9876500011 (Asha R)</a>
+        <a onclick="quickSearch('DB10232')">DB10232</a>
+        <a onclick="quickSearch('DL883355')">DL883355 (AWB)</a>
+      </div>
+      <div id="searchResults"></div>
+    </section>
+
+    <section class="panel">
+      <div class="tabs">
+        <button id="tabTickets" class="active" onclick="showTab('tickets')">Open Tickets Queue</button>
+        <button id="tabFlags" onclick="showTab('flags')">Flagged Orders &amp; Customers</button>
+      </div>
+      <div id="ticketsView"></div>
+      <div id="flagsView" class="hidden"></div>
+    </section>
+  </main>
+
+  <script>
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function statusBadge(status) {
+      return `<span class="badge badge-${esc(status)}">${esc(status)}</span>`;
+    }
+
+    function showTab(tab) {
+      document.getElementById("tabTickets").classList.toggle("active", tab === "tickets");
+      document.getElementById("tabFlags").classList.toggle("active", tab === "flags");
+      document.getElementById("ticketsView").classList.toggle("hidden", tab !== "tickets");
+      document.getElementById("flagsView").classList.toggle("hidden", tab !== "flags");
+    }
+
+    function quickSearch(val) {
+      document.getElementById("searchInput").value = val;
+      runSearch();
+    }
+
+    async function runSearch() {
+      const q = document.getElementById("searchInput").value.trim();
+      const box = document.getElementById("searchResults");
+      if (!q) { box.innerHTML = ""; return; }
+      const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+      const data = await res.json();
+      if (!data.orders.length) {
+        box.innerHTML = `<p style="color:var(--muted);margin-top:12px;">No orders found for <b>${esc(q)}</b>.</p>`;
+        return;
+      }
+      const multiBadge = data.multi_open_tickets
+        ? `<span class="badge badge-flag">${data.open_tickets} open tickets</span>`
+        : "";
+      let html = `<p style="margin:12px 0 4px;">Showing <b>${data.orders.length}</b> order(s) for phone <b>${esc(data.matched_phones.join(", "))}</b> (newest first) ${multiBadge}</p>`;
+      html += `<table><thead><tr><th>Order ID</th><th>Created</th><th>Status</th><th>Courier / AWB</th><th>Items</th><th>Total</th><th>Flags</th></tr></thead><tbody>`;
+      for (const o of data.orders) {
+        const flag = o.is_delayed ? `<span class="badge badge-flag">Shipped &gt;7d</span>` : "";
+        html += `<tr class="${o.is_direct_match ? "highlight" : ""}">
+          <td><b>${esc(o.order_id)}</b></td>
+          <td>${esc(o.created_at.replace("T", " "))}</td>
+          <td>${statusBadge(o.status)}</td>
+          <td>${esc(o.courier || "-")} ${o.awb ? `(${esc(o.awb)})` : ""}</td>
+          <td>${esc(o.items)}</td>
+          <td>₹${esc(o.total)}</td>
+          <td>${flag}</td>
+        </tr>`;
+      }
+      html += `</tbody></table>`;
+      box.innerHTML = html;
+    }
+
+    async function loadTickets() {
+      const res = await fetch("/api/tickets");
+      const data = await res.json();
+      const container = document.getElementById("ticketsView");
+      if (!data.tickets.length) {
+        container.innerHTML = `<p style="color:var(--muted);">All tickets resolved!</p>`;
+        return;
+      }
+      container.innerHTML = data.tickets.map(t => {
+        const o = t.latest_order;
+        const orderInfo = o
+          ? `Latest order: <b>${esc(o.order_id)}</b> (${statusBadge(o.status)}, ${esc(o.items)}, ₹${esc(o.total)})`
+          : `<i>No orders found for this phone</i>`;
+        const flags = [
+          t.multi_open_tickets ? `<span class="badge badge-flag">${t.open_ticket_count} open tickets</span>` : "",
+          t.is_delayed ? `<span class="badge badge-flag">Shipped &gt;7d</span>` : ""
+        ].join(" ");
+        return `
+          <div class="ticket-card" id="ticket-${esc(t.ticket_id)}">
+            <div class="ticket-header">
+              <div>
+                <b>${esc(t.ticket_id)}</b> · <span class="ticket-meta">${esc(t.channel)} · ${esc(t.customer_phone)} · ${esc(t.created_at.replace("T", " "))}</span>
+              </div>
+              <div>${flags}</div>
+            </div>
+            <div class="ticket-msg">"${esc(t.message)}"</div>
+            <div class="ticket-meta">${orderInfo}</div>
+            <label class="ticket-meta" style="display:block;margin-top:8px;">Suggested reply (editable):</label>
+            <textarea id="reply-${esc(t.ticket_id)}">${esc(t.suggested_reply)}</textarea>
+            <button onclick="sendReply('${esc(t.ticket_id)}')">Send &amp; Resolve Ticket</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function sendReply(ticketId) {
+      const textarea = document.getElementById(`reply-${ticketId}`);
+      const reply = textarea.value.trim();
+      if (!reply) return;
+      const res = await fetch(`/api/tickets/${encodeURIComponent(ticketId)}/reply`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reply })
+      });
+      if (res.ok) {
+        loadAll();
+      }
+    }
+
+    async function loadFlags() {
+      const res = await fetch("/api/flags");
+      const data = await res.json();
+      document.getElementById("stats").innerHTML = `
+        <div class="stat-card"><div class="stat-label">Total Orders</div><div class="stat-val">${data.total_orders}</div></div>
+        <div class="stat-card"><div class="stat-label">Open Tickets</div><div class="stat-val">${data.total_open_tickets}</div></div>
+        <div class="stat-card alert"><div class="stat-label">Shipped &gt;7 Days Ago</div><div class="stat-val">${data.delayed_shipments_count}</div></div>
+        <div class="stat-card alert"><div class="stat-label">Multi-Ticket Customers</div><div class="stat-val">${data.multi_ticket_customers_count}</div></div>
+      `;
+
+      let html = `<h3>Customers with &gt;1 Open Ticket (${data.multi_ticket_customers_count})</h3>`;
+      html += `<table><thead><tr><th>Phone</th><th>Open Tickets</th><th>Action</th></tr></thead><tbody>`;
+      for (const c of data.multi_ticket_customers) {
+        html += `<tr><td>${esc(c.customer_phone)}</td><td><span class="badge badge-flag">${c.open_count} open</span></td><td><a style="cursor:pointer;color:var(--accent);text-decoration:underline;" onclick="quickSearch('${esc(c.customer_phone)}');window.scrollTo(0,0);">Inspect Orders</a></td></tr>`;
+      }
+      html += `</tbody></table>`;
+
+      html += `<h3 style="margin-top:20px;">Orders Shipped &gt;7 Days Ago &amp; Not Delivered (showing up to 50 of ${data.delayed_shipments_count})</h3>`;
+      html += `<table><thead><tr><th>Order ID</th><th>Customer</th><th>Phone</th><th>Created</th><th>Courier / AWB</th></tr></thead><tbody>`;
+      for (const o of data.delayed_shipments.slice(0, 50)) {
+        html += `<tr><td><b>${esc(o.order_id)}</b></td><td>${esc(o.customer_name)}</td><td>${esc(o.customer_phone)}</td><td>${esc(o.created_at.replace("T", " "))}</td><td>${esc(o.courier)} (${esc(o.awb)})</td></tr>`;
+      }
+      html += `</tbody></table>`;
+      document.getElementById("flagsView").innerHTML = html;
+    }
+
+    async function loadAll() {
+      await Promise.all([loadFlags(), loadTickets()]);
+    }
+    loadAll();
+  </script>
+</body>
+</html>

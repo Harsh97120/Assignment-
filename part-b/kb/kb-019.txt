@@ -1,0 +1,3 @@
+- id: kb-019
+  topic: health-safety
+  text: Daily Brew Classic Cold Brew and Ground Coffee are 100% vegan, gluten-free, and contain zero added sugar (approx. 5 kcal per 200 ml bottle). Hazelnut Cold Brew has approx. 25 kcal per 200 ml bottle.

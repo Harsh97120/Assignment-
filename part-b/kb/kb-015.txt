@@ -1,0 +1,3 @@
+- id: kb-015
+  topic: offers
+  text: Free shipping is available on all prepaid orders above ₹499. Cash on Delivery (COD) has a flat ₹40 fee on orders under ₹999.
